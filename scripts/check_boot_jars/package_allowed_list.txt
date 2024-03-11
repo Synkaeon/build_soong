@@ -231,6 +231,16 @@ com\.nothing\..*
 
 # OPLUS adds
 com\.oplus\..*
+net\.oneplus\..*
+oplus\..*
+vendor\.oplus\..*
+com\.color\.inner\..*
+com\.oneplus\..*
+com\.thundersoft\..*
+vendor.oneplus.*
+
+# LMOFreeform
+com\.libremobileos\..*
 
 # QC adds
 com.qualcomm.qti
@@ -241,6 +251,29 @@ org.codeaurora.ims
 org.codeaurora.internal
 qcom.fmradio
 
+# Xiaomi adds
+com\.xiaomi\..*
+com\.camera\..*
+
 ###################################################
 # IFAA Manager used for Alipay and/or WeChat payment
 org\.ifaa\.android\.manager.*
+org\.ifaa\.aidl.*
+
+# Evolution X adds
+org.evolution.*
+
+###################################################
+# Camera Extensions
+com.camera.camera2.extensions.*
+
+###################################################
+# Xiaomi Extensions
+com.xiaomi.extensions.*
+
+# MTK adds
+com\.mediatek\..*
+
+# LG adds
+com\.lge
+com\.lge\..* 
