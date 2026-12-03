@@ -501,6 +501,12 @@ func PrebuiltSourceDepsMutator(ctx BottomUpMutatorContext) {
 					if ctx.OtherModuleReverseDependencyVariantExists(name) {
 						ctx.AddReverseVariationDependency(nil, PrebuiltDepTag, name)
 					}
+				} else if ctx.Namespace().Path != "." {
+					// A source module cannot resolve a prebuilt in a namespace it does not import, so
+					// prebuilts in non-root namespaces keep the reverse dependency.
+					if ctx.OtherModuleReverseDependencyVariantExists(name) {
+						ctx.AddReverseVariationDependency(nil, PrebuiltDepTag, name)
+					}
 				}
 			}
 		}
@@ -523,7 +529,9 @@ func PrebuiltSourceDepsMutator(ctx BottomUpMutatorContext) {
 				// For backwards compatibility, source modules in non-root namespace
 				// cannot depend on prebuilt modules in root namespace.
 				// (non-root namespaces implicitly import root namespace).
-				!sourceInNonRootPrebuiltInRoot
+				!sourceInNonRootPrebuiltInRoot &&
+				// Prebuilts in non-root namespaces add a reverse dependency instead.
+				toAmNamespace == "."
 		}, possiblePrebuiltModule)
 	}
 }
