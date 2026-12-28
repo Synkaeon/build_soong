@@ -1562,7 +1562,7 @@ func (c *config) BuildKeys() string {
 	if defaultCert == "" || defaultCert == filepath.Join(testKeyDir, "testkey") {
 		return "test-keys"
 	}
-	if strings.HasPrefix(defaultCert, "vendor/evolution-priv/") {
+	if strings.HasPrefix(defaultCert, "vendor/synkaeon-priv/") {
 		return "release-keys"
 	}
 	return "dev-keys"

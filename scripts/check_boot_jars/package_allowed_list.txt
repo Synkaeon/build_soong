@@ -260,8 +260,8 @@ com\.camera\..*
 org\.ifaa\.android\.manager.*
 org\.ifaa\.aidl.*
 
-# Evolution X adds
-org.evolution.*
+# Synkaeon adds
+org.synkaeon.*
 
 ###################################################
 # Camera Extensions
